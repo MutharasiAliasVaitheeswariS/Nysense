@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Nysense AR Illusion Experience</title>
+
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+  <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+
+  <style>
+    body { margin: 0; overflow: hidden; }
+
+    .overlay {
+      position: absolute;
+      bottom: 20px;
+      width: 100%;
+      text-align: center;
+      font-family: Arial;
+      color: white;
+      background: rgba(0,0,0,0.6);
+      padding: 15px;
+    }
+
+    button {
+      padding: 12px 25px;
+      background: #00d4ff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="overlay">
+  <button onclick="startScan()">Scan Water</button>
+</div>
+
+<a-scene embedded arjs>
+
+  <a-marker preset="hiro">
+
+    <!-- Bottle -->
+    <a-cylinder id="bottle"
+                position="0 0.6 0"
+                radius="0.25"
+                height="1.2"
+                color="#00d4ff"
+                material="opacity:0.8">
+    </a-cylinder>
+
+    <!-- Clear Water -->
+    <a-cylinder id="water"
+                position="0 0.6 0"
+                radius="0.22"
+                height="1"
+                color="#ffffff"
+                opacity="0.3">
+    </a-cylinder>
+
+    <!-- Invisible Pathogens (hidden initially) -->
+    <a-entity id="germs" visible="false">
+      <a-sphere position="0.1 0.6 0.1" radius="0.03" color="red"
+        animation="property: position; to: -0.1 0.7 -0.1; dir: alternate; dur: 2000; loop: true">
+      </a-sphere>
+      <a-sphere position="-0.1 0.5 -0.1" radius="0.03" color="red"
+        animation="property: position; to: 0.1 0.8 0.1; dir: alternate; dur: 1800; loop: true">
+      </a-sphere>
+    </a-entity>
+
+    <!-- Text -->
+    <a-text id="message"
+            value="Looks Clean. Is It?"
+            position="-0.8 1.8 0"
+            rotation="-90 0 0"
+            width="4"
+            color="white">
+    </a-text>
+
+  </a-marker>
+
+  <a-entity camera></a-entity>
+
+</a-scene>
+
+<script>
+
+function startScan() {
+
+  const germs = document.querySelector("#germs");
+  const water = document.querySelector("#water");
+  const message = document.querySelector("#message");
+  const bottle = document.querySelector("#bottle");
+
+  // Step 1: Suspense
+  message.setAttribute("value", "Scanning for Invisible Contaminants...");
+
+  setTimeout(() => {
+
+    // Step 2: Reveal germs
+    germs.setAttribute("visible", "true");
+    water.setAttribute("color", "red");
+    water.setAttribute("opacity", "0.5");
+    message.setAttribute("value", "⚠ Invisible Pathogens Detected!");
+
+    setTimeout(() => {
+
+      // Step 3: UV Sterilization
+      message.setAttribute("value", "Activating UV-C Self Sterilization...");
+      bottle.setAttribute("animation__glow",
+        "property: material.emissiveIntensity; from: 0; to: 1; dur: 800; dir: alternate; loop: 8");
+
+      setTimeout(() => {
+
+        // Step 4: Clean
+        germs.setAttribute("visible", "false");
+        water.setAttribute("color", "#00ffcc");
+        message.setAttribute("value",
+          "Safe. Intelligent. Trusted.\n\nScan. Test. Trust.\nUpgrade to Nysense.");
+
+      }, 3000);
+
+    }, 3000);
+
+  }, 2000);
+}
+
+</script>
+
+</body>
+</html>
